@@ -1,0 +1,202 @@
+/* Reset et variables globales */
+:root {
+  --bg-color: #12141d;
+  --card-bg: #1e2230;
+  --text-color: #f4f4f9;
+  --accent-color: #d4af37;
+  --error-bg: #5c1a1a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header {
+  text-align: center;
+  padding: 2rem 1rem;
+  border-bottom: 1px solid #2c3144;
+}
+
+.logo-link {
+  color: var(--accent-color);
+  text-decoration: none;
+  font-size: 2rem;
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  flex: 1;
+}
+
+/* Grille responsive (Bonus CSS Grid) */
+.houses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Carte de maison avec effet au survol (Interactivité) */
+.house-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.house-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+  border-color: var(--accent-color);
+}
+
+.house-card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  background-color: #2a2f42;
+}
+
+.house-card h2 {
+  padding: 1.2rem;
+  font-size: 1.4rem;
+  color: var(--accent-color);
+}
+
+/* Page de détails d'une maison */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--card-bg);
+  color: var(--accent-color);
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid var(--accent-color);
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.house-detail {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.house-detail img {
+  width: 100%;
+  border-radius: 10px;
+  max-height: 350px;
+  object-fit: cover;
+}
+
+.detail-info h2 {
+  color: var(--accent-color);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.info-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.info-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #2c3144;
+}
+
+.traits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.badge {
+  background-color: #2c3144;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* Section Bonus : Personnages liés */
+.wizards-section {
+  margin-top: 2rem;
+  background-color: var(--card-bg);
+  padding: 1.5rem 2rem;
+  border-radius: 12px;
+}
+
+.wizards-section h3 {
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+}
+
+.wizards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.wizard-item {
+  background-color: #262b3d;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Messages d'état et d'erreur */
+.loading, .error-message {
+  text-align: center;
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+.error-message {
+  background-color: var(--error-bg);
+  border: 1px solid #ff6b6b;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: #888ea8;
+  font-size: 0.9rem;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+  .house-detail {
+    grid-template-columns: 1fr;
+  }
+}
